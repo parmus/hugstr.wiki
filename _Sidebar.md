@@ -1,3 +1,2 @@
-### [Home](Home)
-
-### [Introduction to Arduino programming](Introduction to Arduino programming)
+* [Home](Home)
+* [Introduction to Arduino programming](Introduction to Arduino programming)

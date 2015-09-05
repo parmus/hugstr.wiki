@@ -1,11 +1,3 @@
-
-
-
-
-
-
-### The basics of Arduino programming
-
 The programming language used to program the Arduino microcomputer is based on a very old and well-known computer language called **C++**, however the Arduino language is much smaller and easier to use. We will return to the relationship between C++ and the Arduino laungage in the end of this chapter, but for now you don't have to worry about C++ at all.
 
 The entire Arduino language is documented in a nice [Language Reference](https://www.arduino.cc/en/Reference/HomePage) reference on the Arduino website. However you don't need to know all of the Arduino language to work with the Hugstr project, so in the following sections we will introduce just the small subset that you need. Let's get started with an examples:
@@ -129,10 +121,6 @@ Notice that ```=``` and ```==``` are two different things. ```=``` is the *assig
 
 Sometimes we want to combine several comparisons to a more complex condition, which we will discuss a later in this tutorial.
 
-
-
-
-
 #### ```if``` and ```if...else```
 
 ```if``` is the simplest of the control structures, and it works pretty much exactly the *if...then* in the egg boiling recipe. Let's look at an example
@@ -205,58 +193,16 @@ A *loop* is a code block, which will be repeated over and over again. Loops come
 
 #### ```break``` and ```continue```
 
+### Functions
 
+### Putting it all together
 
 
 ### Setting up your Arduino programming environment
 
-### The structure of an Arduino program
-
-```C++
-void setup() {
-  // put your setup code here, to run once:
-}
-
-void loop() {
-  // put your main code here, to run repeatedly:
-}
-```
-
-### Our first Arduino program
-
-
-'''
-int a = 2;
-int b = 10;
-float c = 4.5;
-
-void setup() {
-  // put your setup code here, to run once:
-}
-
-void loop() {
-  // put your main code here, to run repeatedly:
-}
-'''
-
-
-### Simple math
-
-'''
-void setup() {
-  // put your setup code here, to run once:
-}
-
-void loop() {
-  // put your main code here, to run repeatedly:
-}
-'''
 
 
 
-
-
-### Functions
 
 
 ### More control structure

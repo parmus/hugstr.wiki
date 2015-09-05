@@ -1,5 +1,3 @@
-### What is a program?
-
 A computer program is a list of instructions, which tells a computer exactly what to do step by step. You can think of a computer program kinda list a baking or cooking recipe. Let's take a look at a simple recipe for boiling an egg:
 
 1. Put the eggs in a saucepan
@@ -66,3 +64,5 @@ Let's do a final rewrite, where we make the loops explicit using a new pattern *
 
 This recipe is still boring and mechanic, but it's a lot more readable than the previous version, and the implicit structure of the original recipe is now a lot more explicit.
 Now, let's leave the egg boiling recipe for now and look at some real code. We will return to this example a little later, but first we need some very basic building block.
+
+Now, let's look at some [Programming Basics](Programming Basics).
