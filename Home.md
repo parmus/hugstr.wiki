@@ -1,1 +1,2 @@
-Welcome to the hugstr wiki!
+Hugstr – the original hug T-shirt
+=================================
