@@ -2,8 +2,6 @@
 
 
 
-Introduction to Arduino programming
------------------------------------
 
 
 ### The basics of Arduino programming
