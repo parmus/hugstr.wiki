@@ -1,3 +1,7 @@
+### Setting up your Arduino programming environment
+
+
+
 ### The structure of an Arduino program
 
 ```C++
@@ -9,6 +13,11 @@ void loop() {
   // put your main code here, to run repeatedly:
 }
 ```
+
+
+### Including code from files and libraries
+
+
 
 ### Our first Arduino program
 
@@ -26,6 +35,3 @@ void loop() {
   // put your main code here, to run repeatedly:
 }
 '''
-
-
-### Including code from files and libraries

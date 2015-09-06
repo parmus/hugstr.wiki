@@ -59,7 +59,7 @@ b = 40 / 10;  // b will now contain 4
 c = a + b;    // c will now contain 8
 ```
 
-This program will create 3 *variables* named ```a```, ```b``` and ```c```. The *int* in front of the variable tells the computer that we want variables for storing an *integers*. Once we've declared a variable we can start using it. We can store a value in the variable using ```=```.
+This program will create 3 *variables* named ```a```, ```b``` and ```c```. The *int* in front of the variable tells the computer that we want variables for storing *integers*. Once we've declared a variable we can start using it. We can store a value in the variable using ```=```.
 Notice that the computer program will be run line by line, and so when a variable is being used in an expression, it will be the value that the variable contain *at the time*. Here's an example:
 
 ```C++
@@ -83,6 +83,24 @@ int b = a + 3;  // b is initialized to 5, because a contained 2 at the time
 a = 6;          // a will now contain 6, but b will still contain 5
 b = b * 2;      // b will now contain 10
 ```
+
+#### A little bit of math
+
+Now that we know how to make integer variables, let us consider what we can do with an integer. We have actually already seen two different things; adding integer with ```+``` and multiplying numbers with ```*```. These are called *Arithmetic Operators* and the Arduino language have a few more:
+
+Operator | Meaning     | Example
+----------------------------------------------------
+```+```  | Addition    | ```2 + 2``` will give us 4
+```-```  | Subtraction | ```4 - 2``` will give us 2
+```*```  | Multiple    | ```2 * 3``` will give us 6
+```/```  | Division    | ```9 / 4``` will give us 2
+```%```  | Modulo      | ```9 % 4``` will give us 1
+
+The first three operators does exactly what you expect from math class; but what's up the last two?
+* When we divide two integers the result has to be an integer too, so division will give us the nearest integer. Think of it like this; if we have ```9``` apples and want to divide them in piles with 4 in each pile, how many *whole piles* would be have apples for. The answer is 2 piles, though it does leave us with 1 apple; this is what is called the *remainer* and that is what the modulo operator is for.
+* The modulo operator ```%``` give us what is left over, if we do an integer division; e.g. if we have ```9``` apples and want to divide them in piles with 4 in each pile, how many apples will we have left, which didn't go in a pile.
+
+The modulo operator is surprisingly useful in computer programs, e.g. ```a % b``` will be 0, if ```a``` is *divisible* with ```b```.
 
 ### Control structures
 
@@ -167,8 +185,8 @@ int b = 2;
 
 while (a < 2) {
 	// This code block will repeat as long as the condition is true
-	a = a + 1;
 	b = b * 2;
+	a = a + 1;
 }
 
 // Can you guess what b is now?
@@ -180,56 +198,86 @@ Just as with ```if``` the condition is surrounded with ```()``` and the code blo
 * Because the condition is true, the code block is run, which will add 1 to the currently value of ```a```. So now ```a``` contains the value 1. The code block also doubles the value of ```b``` to 4.
 * When the code block is done, the program loops back and checks the condition yet again. It is still true, because 1 is less than 2.
 * The code block is run once again, this time incrementing ```a``` to 2 and doubling ```b``` to 8.
-* This time when the condition is checked, it is false, because 2 is not less than 2. Because the condition is false, the code block is not run, and the program jump to whatever is after the loop. So by the end of the loop, ```b``` will contain the value 4.
-
-
+* This time when the condition is checked, it is false, because 2 is not less than 2. Because the condition is false, the code block is not run, and the program jump to whatever is after the loop. So by the end of the loop, ```b``` will contain the value 8.
 
 #### ```for``` loops
 
-A *loop* is a code block, which will be repeated over and over again. Loops come 
+Looking at the ```while``` loop example above, we can notice a pattern:
+* Before the loop we initialize a variable to use in the condition.
+* Then we use this variable in the condition
+* Inside the code block we update the variable, in this case by incrementing the value by one
 
+This pattern is so common, that it has it's own control structure, which puts these steps together, so it's easier to read the connection; the ```for``` loop. Let's rewrite the ```while``` loop example using ```for``` loop instead:
 
+```C++
+int b = 2;
 
+// Format: for (initialization; condition; update)
+for (int a = 0; a < 2; a = a + 1) {
+	// This code block will repeat as long as the condition is true
+	b = b * 2;
+}
+```
 
-#### ```break``` and ```continue```
+The ```for``` loop has three parts separated with ```;```.
+* The first part is the initialization. Here we declare and initialize ```a```.
+* The second part is the condition. This one is exactly the same as in the ```while``` loop.
+* The third part is the update step, which is run *after* every run of the code block
+
+So what's the difference between ```for``` and ```while```? For the computer, not much actually. In this case, the ```for``` loops is just another way of writing a loop, that could just as easily have been a ```while```. However for us humans there are the big difference in that the initialization, condition and update are collection in one place, which makes it easier to read and understand how the loop will behave. In this case it's easy to ready in just one line that this loop will repeat while incrementing ```a``` starting from 0. In fact the most common use of ```for``` loop is specifically for counting and repeat something a specific number of times.
 
 ### Functions
 
-### Putting it all together
+Let's return to our boiling egg recipe for a second and imagine that this recipe was part of cookbook, which also contained a recipe for a salad with boiled eggs. Would such a recipe also contain the same instructions on how to boil an egg? No, that recipe would simply state "Boil 4 eggs" or even just include "4 boiled eggs" in the list of incredients, and then you can look back to the eggs boiling recipe yourself.
 
+In a sense this is *recipe reuse*; one recipe tells you how to boil eggs, and then the other recipies can simply reference this recipe, whenever they include boiled eggs.
 
-### Setting up your Arduino programming environment
-
-
-
-
-
-
-### More control structure
-
-```do...while``` is a very closely related control structure, which does the same as ```while``` except that the condition is checked *after* the code block has been run, where ```while``` checks the condition *before*. This little difference means that the code block will always run at least once, while it might never run with a ```while``` loop. Here's an example showing the difference:
-
+We can reuse code in much the same way by putting it in a *function* and then just *calling* this function, whenever we need it. In a sense, we can think of a function as a code block, which we give a name, so we can easily reuse it elsewhere and multiple times in our program.
+ 
+Let's start with an example problem: we want to multiply all numbers from 1 to 10 and store the result in one variable, and then multiply all numbers from 1 to 20 and store the result in another variable. One way of doing it could look like this:
+ 
 ```C++
-int a = 5;
+int a = 0;
+int b = 0;
 
-while (a > 10) {
-	// This code block will never run, because the condition is false the first time it's checked
+for (int i = 1; i <= 10; i = i + 1){
+  a = a + i;
 }
 
-do {
-	// This code block will run once, but then the loop is exited, because the condition is false
-} while (a > 10);
+for (int i = 1; i <= 20; i = i + 1){
+  b = b + i;
+}
 ```
 
-So when do you need which?
+The above program gets the job done, but much of the code is almost the same, because we're basically solving the same problem twice. Also, for anyone reading the code, it can be hard to spot that those two loops are solving the same problem.
+
+Let's instead wrap the repeated code in a function and just call the function twice:
+ 
+```C++
+// This is our function
+int my_func(int up_to){
+  int result = 0;
+  
+  // Notice that we use the up_to variable in the condition
+  for (int i = 1; i <= up_to; i = i + 1){  
+    result = result + i;
+  }
+  
+  return result;  // This is where we return the result
+}
+
+
+int a = my_func(10);
+int b = my_func(20);
+```
+
+A few things to notice:
+* A function has to be declared in much the same way as a variable. The *int* in the beginning of the declaration is the data type, which this function returns. So far we've only been looking at integers, so we'll stick with integer functions, just as we stick with integer variables.
+* After the data type comes the name of the function. You can call your function anything, but it's a good practice to give your function a name, which explain what it does.
+* After the function name comes *parameter declaration* surrounded by ```()```. These are variables, which are used to carry some data from where you're calling the function into function code block. This allows us to change the behavior of what the function does from the outside, in this case, how far to count when adding numbers. Just like with the function name, it's a good practice to give your variables good names that explain what they do.
+* Inside the code block we declare a variable named ```result```. We use this to store our result, while we calculate it. In the first example, we calculated the result directly in ```a``` and ```b```, but the function doesn't know where you want to do with the result at each call, so instead the function stores it in it's own variable.
+* In the end of the function code block, we return to where ever the function is being called from.
+* Finally, in the end of program, we call our new function twice and stores the results in ```a``` and ```b```. The value that we provide within the ```()``` gets assigned to the ```up_to``` variable for that call.
 
 
 ### Putting it all together
-
-### Constants and defines
-
-### Including code from files and libraries
-
-The hug sensor
---------------
-### A quick introduction to eletricity and resistance
