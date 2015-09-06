@@ -89,7 +89,7 @@ b = b * 2;      // b will now contain 10
 Now that we know how to make integer variables, let us consider what we can do with an integer. We have actually already seen two different things; adding integer with ```+``` and multiplying numbers with ```*```. These are called *Arithmetic Operators* and the Arduino language have a few more:
 
 Operator | Meaning     | Example
-----------------------------------------------------
+---------|-------------|---------------------------
 ```+```  | Addition    | ```2 + 2``` will give us 4
 ```-```  | Subtraction | ```4 - 2``` will give us 2
 ```*```  | Multiple    | ```2 * 3``` will give us 6
